@@ -68,7 +68,3 @@ Robot kinematiği ödevi tamamlandı.
 
 - Tarih `YYYY-MM-DD` biçiminde olmalıdır. Diğer girdiler reddedilir.
 - Notlar silinmez veya düzenlenmez. Bu özellikler ileride eklenebilir.
-
-## Lisans
-
-MIT
