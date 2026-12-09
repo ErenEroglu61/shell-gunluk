@@ -1,15 +1,13 @@
 #!/usr/bin/env bash
-# gunluk.sh - Tarihli metin dosyalarına not ekleyen mini günlük uygulaması
 
-GUNLUK_DIR="${GUNLUK_DIR:-$HOME/gunluk}"
-mkdir -p "$GUNLUK_DIR"
+SCRIPT_YOLU="$(readlink -f "${BASH_SOURCE[0]}")"
+SCRIPT_DIZINI="$(dirname "$SCRIPT_YOLU")"
+GUNLUK_DIR="${GUNLUK_DIR:-$SCRIPT_DIZINI}"
 
 bugun() {
-    date +%F            # 2026-12-02 biçiminde bugünün tarihi
+    date +%F
 }
 
-# Tarihi doğrular ve dosya yolunu üretir.
-# Format kontrolü, "../" gibi girdilerle dosya dışına çıkılmasını da engeller.
 dosya_yolu() {
     if [[ ! "$1" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
         echo "Hata: tarih YYYY-MM-DD formatında olmalı (girilen: '$1')" >&2
@@ -58,7 +56,7 @@ oku() {
 
 listele() {
     local f found=0
-    for f in "$GUNLUK_DIR"/*.txt; do
+    for f in "$GUNLUK_DIR"/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].txt; do
         [[ -e "$f" ]] || break
         basename "$f" .txt
         found=1
@@ -71,7 +69,7 @@ ara() {
         echo "Kullanım: $(basename "$0") ara <kelime>"
         return 1
     fi
-    grep -i -n -- "$1" "$GUNLUK_DIR"/*.txt 2>/dev/null || echo "Eşleşme bulunamadı."
+    grep -i -n -- "$1" "$GUNLUK_DIR"/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].txt 2>/dev/null || echo "Eşleşme bulunamadı."
 }
 
 kullanim() {
