@@ -15,7 +15,7 @@ Her gün için ayrı bir `.txt` dosyası tutulur. Dosya adı tarihten oluşur (`
 ## Gereksinimler
 
 - Bash 4 veya üzeri
-- `grep`, `date`, `cat` ve `basename` (çoğu Linux ve macOS sisteminde hazır gelir)
+- `grep`, `date`, `cat`, `basename`, `dirname` ve `readlink` (çoğu Linux ve macOS sisteminde hazır gelir)
 
 ## Kurulum
 
@@ -23,12 +23,6 @@ Her gün için ayrı bir `.txt` dosyası tutulur. Dosya adı tarihten oluşur (`
 git clone https://github.com/<kullanici-adiniz>/gunluk.git
 cd gunluk
 chmod +x gunluk.sh
-```
-
-İsterseniz scripti `PATH` üzerinde bir dizine taşıyabilirsiniz:
-
-```bash
-sudo cp gunluk.sh /usr/local/bin/gunluk
 ```
 
 ## Kullanım
@@ -44,17 +38,21 @@ sudo cp gunluk.sh /usr/local/bin/gunluk
 
 Not yazarken bir satıra tek başına `.` yazıp Enter'a basarak notu bitirirsiniz.
 
-## Yapılandırma
+## Not klasörü
 
-Notlar varsayılan olarak `~/gunluk/` klasöründe tutulur. Farklı bir klasör için `GUNLUK_DIR` ortam değişkenini kullanın:
+Notlar varsayılan olarak `gunluk.sh` dosyasının bulunduğu klasöre yazılır. Örneğin script `~/projeler/gunluk/` içindeyse notlar `~/projeler/gunluk/2026-12-02.txt` gibi oluşur. Script sembolik bağlantı üzerinden çalıştırılsa bile notlar asıl dosyanın yanına yazılır.
+
+Farklı bir klasör için `GUNLUK_DIR` ortam değişkenini kullanın:
 
 ```bash
 GUNLUK_DIR=~/notlarim ./gunluk.sh yaz
 ```
 
+Script `/usr/local/bin` gibi bir dizine kopyalanırsa notlar o dizine yazılır. Bu yüzden scripti repo klasöründen çalıştırmanız önerilir.
+
 ## Dosya biçimi
 
-Her gün için bir dosya oluşur, örneğin `~/gunluk/2026-12-02.txt`:
+Her gün için bir dosya oluşur, örneğin `2026-12-02.txt`:
 
 ```
 [09:14]
@@ -67,4 +65,9 @@ Robot kinematiği ödevi tamamlandı.
 ## Notlar
 
 - Tarih `YYYY-MM-DD` biçiminde olmalıdır. Diğer girdiler reddedilir.
+- `listele` ve `ara` yalnızca `YYYY-MM-DD.txt` biçimindeki dosyaları dikkate alır.
 - Notlar silinmez veya düzenlenmez. Bu özellikler ileride eklenebilir.
+
+## Lisans
+
+MIT
