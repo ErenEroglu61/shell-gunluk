@@ -21,21 +21,18 @@ yaz() {
     local dosya
     dosya=$(dosya_yolu "$tarih") || return 1
 
-    echo "Notunuzu yazın. Bitirmek için tek başına '.' yazıp Enter'a basın."
-    local satir icerik=""
-    while IFS= read -r satir; do
-        [[ "$satir" == "." ]] && break
-        icerik+="$satir"$'\n'
-    done
+    echo "Notunuzu yazın. Bitirmek için Ctrl+D'ye basın."
+    local icerik
+    icerik="$(cat)"
 
-    if [[ -z "$icerik" ]]; then
+    if [[ -z "${icerik//[[:space:]]/}" ]]; then
         echo "Boş not, kaydedilmedi."
         return 1
     fi
 
     {
         echo "[$(date +%H:%M)]"
-        printf '%s' "$icerik"
+        printf '%s\n' "$icerik"
         echo
     } >> "$dosya"
 
@@ -76,7 +73,7 @@ kullanim() {
     cat <<USAGE
 Kullanım: $(basename "$0") <komut> [argüman]
 
-  yaz [YYYY-MM-DD]   Yeni not ekle (varsayılan: bugün)
+  yaz [YYYY-MM-DD]   Yeni not ekle (varsayılan: bugün, bitirmek için Ctrl+D)
   oku [YYYY-MM-DD]   Notları göster (varsayılan: bugün)
   listele            Notu olan tüm günleri listele
   ara <kelime>       Tüm notlarda kelime ara
