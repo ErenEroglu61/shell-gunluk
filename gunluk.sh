@@ -2,15 +2,15 @@
 
 SCRIPT_YOLU="$(readlink -f "${BASH_SOURCE[0]}")"
 SCRIPT_DIZINI="$(dirname "$SCRIPT_YOLU")"
-GUNLUK_DIR="${GUNLUK_DIR:-$SCRIPT_DIZINI}"
+GUNLUK_DIR="${GUNLUK_DIR:-$SCRIPT_DIZINI/gunluk}"
 
 bugun() {
     date +%F
 }
 
 dosya_yolu() {
-    if [[ ! "$1" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-        echo "Hata: tarih YYYY-MM-DD formatında olmalı (girilen: '$1')" >&2
+    if [[ ! "$1" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || [[ "$(date -d "$1" +%F 2>/dev/null)" != "$1" ]]; then
+        echo "Hata: tarih geçerli bir YYYY-MM-DD olmalı (girilen: '$1')" >&2
         return 1
     fi
     echo "$GUNLUK_DIR/$1.txt"
@@ -30,11 +30,13 @@ yaz() {
         return 1
     fi
 
+    mkdir -p "$GUNLUK_DIR" || return 1
+
     {
         echo "[$(date +%H:%M)]"
         printf '%s\n' "$icerik"
         echo
-    } >> "$dosya"
+    } >> "$dosya" || { echo "Hata: '$dosya' yazılamadı." >&2; return 1; }
 
     echo "Kaydedildi: $dosya"
 }
