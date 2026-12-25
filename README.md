@@ -66,8 +66,4 @@ Robot kinematiği ödevi tamamlandı.
 
 - Tarih `YYYY-MM-DD` biçiminde olmalıdır. Diğer girdiler reddedilir.
 - `listele` ve `ara` yalnızca `YYYY-MM-DD.txt` biçimindeki dosyaları dikkate alır.
-- Notlar silinmez veya düzenlenmez. Bu özellikler ileride eklenebilir.
-
-## Lisans
-
-MIT
+- Notlar silinmez veya düzenlenmez. Bu özellikler ileride eklenebilir
