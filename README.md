@@ -20,7 +20,7 @@ Her gün için ayrı bir `.txt` dosyası tutulur. Dosya adı tarihten oluşur (`
 ## Kurulum
 
 ```bash
-git clone https://github.com/<kullanici-adiniz>/gunluk.git
+git clone https://github.com/ErenEroglu61/shell-gunluk.git
 cd gunluk
 chmod +x gunluk.sh
 ```
