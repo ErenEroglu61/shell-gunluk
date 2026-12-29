@@ -9,11 +9,18 @@ bugun() {
 }
 
 dosya_yolu() {
-    if [[ ! "$1" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || [[ "$(date -d "$1" +%F 2>/dev/null)" != "$1" ]]; then
-        echo "Hata: tarih geçerli bir YYYY-MM-DD olmalı (girilen: '$1')" >&2
+    local giris="$1"
+    if [[ ! "$giris" =~ ^([0-9]{4})-([0-9]{1,2})-([0-9]{1,2})$ ]]; then
+        echo "Hata: tarih YYYY-MM-DD biçiminde olmalı (girilen: '$giris')" >&2
         return 1
     fi
-    echo "$GUNLUK_DIR/$1.txt"
+    local tarih
+    printf -v tarih '%s-%02d-%02d' "${BASH_REMATCH[1]}" "$((10#${BASH_REMATCH[2]}))" "$((10#${BASH_REMATCH[3]}))"
+    if [[ "$(date -d "$tarih" +%F 2>/dev/null)" != "$tarih" ]]; then
+        echo "Hata: '$giris' geçerli bir takvim tarihi değil." >&2
+        return 1
+    fi
+    echo "$GUNLUK_DIR/$tarih.txt"
 }
 
 yaz() {
